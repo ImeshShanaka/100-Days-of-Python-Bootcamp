@@ -21,11 +21,13 @@ def blackjack():
       print(f"Your Cards: {user_cards}, Current Score: {user_score}")
       com_cards = random.choices(cards, k = 1)
       print(f"Computer's First Card: {com_cards}")
-      com_score = sum(com_cards)
+      second_com_card = random.choices(cards, k =1)
+      com_score = sum(com_cards) + sum(second_com_card)
       if com_score < 17:
-            second_com_card = random.choices(cards, k =1)
-            com_score = sum(com_cards + second_com_card)
-      com = com_cards + second_com_card         
+            third_com_card = random.choices(cards, k =1)
+            com_score = com_score + sum(third_com_card)
+      com = com_cards + second_com_card
+      user = user_cards        
       another_card = input("Type 'y' to get another card, type 'n' to pass: ")
       another_card = another_card.lower()
       if another_card == "y":
@@ -34,6 +36,8 @@ def blackjack():
             user_score = sum(second_user_card) +user_score
             if user_score > 21:
                   print("💥 Bust! You went over 21. You lose.")
+            elif com_score > 21:
+                  print("✅ Victory! Computer went over 21. You win!")
             else:
                   print(f"Your Final hand: {user}, Final Score: {user_score}")
                   print(f"Computer's Final hand: {com}, Final Score: {com_score}")
@@ -44,6 +48,8 @@ def blackjack():
                   else:
                         print("❌ Defeat! Better luck next time.")
       elif another_card == "n":
+            print(f"Your Final hand: {user}, Final Score: {user_score}")
+            print(f"Computer's Final hand: {com}, Final Score: {com_score}")
             if user_score == com_score:
                   print("🔄 Same score! Draw.")
             elif user_score > com_score:
@@ -65,6 +71,7 @@ while continue_game:
             print(" " * 20)
       elif game == "n":
             print("Good Bye!")
+            continue_game = False
             exit()
       else:
             print("Enter the correct choice!")
