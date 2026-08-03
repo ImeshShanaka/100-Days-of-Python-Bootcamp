@@ -8,7 +8,7 @@ level = input("Choose a difficulty. Type 'easy' or 'hard': ")
 level = level.lower()
 
 
-random_number = random.randint(1,101)
+random_number = random.randint(1,100)
 
 game = True
 if level == "easy":
